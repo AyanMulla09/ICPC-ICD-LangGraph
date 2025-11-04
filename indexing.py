@@ -1,7 +1,7 @@
-'''
+"""
 Indexing module for ICPC-2 and ICD-10 codes
 Reusable from existing Build folder
-'''
+"""
 
 import logging
 from elasticsearch import Elasticsearch
@@ -53,6 +53,7 @@ class ElasticsearchManager:
     def _connect(self) -> Elasticsearch:
         """Establish connection"""
         try:
+            # Use compatible connection settings for ES 8.11.0
             es = Elasticsearch(
                 [f"http://{self.host}:{self.port}"]
             )
